@@ -8,6 +8,7 @@
   --accent-bright: #ff7e30;  /* the brand orange: cursor, dots, prompts, hover outlines */
   --accent: #b84500;         /* same hue, darkened so small text stays readable on light bg */
   --accent-soft: #ffeadc;
+  --success: #1f883d;        /* completed-degree checks */
   --radius: 10px;
   --max: 1120px;
   --side: 330px;
@@ -27,6 +28,7 @@
   --accent-bright: #ff7e30;
   --accent: #ff7e30;         /* bright orange reads fine on the dark background */
   --accent-soft: #3a2416;
+  --success: #2ea043;
 }
 
 body, .top-bar, .query-bar, .card, .course, .chips li, .links a, .carousel-btn {
@@ -536,3 +538,51 @@ img.cover { display: block; object-fit: cover; background: none; }
   .theme-toggle .label { display: none; }
   .skill-row { grid-template-columns: 1fr; gap: 0.3rem; }
 }
+
+/* Education timeline: a rail down the left with one dot per degree */
+.edu-timeline { position: relative; padding-left: 1.9rem; }
+.tl-rail {
+  position: absolute;
+  left: 6px;
+  width: 2px;
+  top: 0;
+  height: 0;            /* sized by timeline.js to run from the first dot to the last */
+  background: var(--border);
+}
+#education .role-entry { position: relative; }
+.tl-dot {
+  position: absolute;
+  left: calc(-1.9rem + 0px);
+  top: 0.3rem;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  z-index: 1;
+}
+.tl-dot.done {
+  background-color: var(--success);
+  /* white check mark */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.tl-dot.in-progress {
+  background: var(--bg);
+  border: 2px solid var(--accent-bright);
+}
+.tl-dot.in-progress::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  animation: pulse 2s ease-out infinite;
+}
+.content p.edu-status {
+  margin: 0.1rem 0 0;
+  font-family: var(--font);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--muted);
+}
+.content p.edu-status.in-progress { color: var(--accent); }
+@media (prefers-reduced-motion: reduce) { .tl-dot.in-progress::after { animation: none; } }

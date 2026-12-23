@@ -43,6 +43,7 @@
   <script src="sidebar.js" defer></script>
   <script src="email.js" defer></script>
   <script src="query.js" defer></script>
+  <script src="timeline.js" defer></script>
 </head>
 <body>
   <div class="layout">
@@ -189,6 +190,8 @@
 
       <section id="education" data-table="education">
         <h2>Education</h2>
+        <div class="edu-timeline">
+        <span class="tl-rail" aria-hidden="true"></span>
         <article class="school" id="penn">
           <div class="job-head company-head">
             <h3>University of Pennsylvania</h3>
@@ -197,10 +200,12 @@
           <p class="school-sub">School of Engineering &amp; Applied Science &middot; Philadelphia, PA</p>
 
           <div class="role-entry" id="current-school">
+            <span class="tl-dot in-progress" aria-hidden="true"></span>
             <div class="job-head">
               <h4><a class="co-link" href="https://online.engineering.upenn.edu/degrees/mse-ds/" target="_blank" rel="noopener">Master of Science in Engineering (MSE), Data Science</a></h4>
               <span class="dates">Jan 2027 – Dec 2028</span>
             </div>
+            <p class="edu-status in-progress">In progress</p>
             <div class="carousel mini">
               <div class="mini-head">
                 <h4 class="side-subheading">Notable Courses</h4>
@@ -232,10 +237,12 @@
           </div>
 
           <div class="role-entry">
+            <span class="tl-dot done" aria-hidden="true"></span>
             <div class="job-head">
               <h4><a class="co-link" href="https://online.engineering.upenn.edu/degrees/mas-cs/" target="_blank" rel="noopener">Master of Applied Science (MAS), Computer Science</a></h4>
               <span class="dates">Jan 2025 – Dec 2026</span>
             </div>
+            <p class="edu-status done">Completed</p>
             <div class="carousel mini">
               <div class="mini-head">
                 <h4 class="side-subheading">Notable Courses</h4>
@@ -277,12 +284,15 @@
           <p class="school-sub">Sellinger School of Business &middot; Baltimore, MD</p>
 
           <div class="role-entry">
+            <span class="tl-dot done" aria-hidden="true"></span>
             <div class="job-head">
               <h4>Bachelor of Business Administration (BBA), Information Systems and Marketing</h4>
               <span class="dates">Class of 2020</span>
             </div>
+            <p class="edu-status done">Completed</p>
           </div>
         </article>
+        </div>
       </section>
 
       <section id="projects" class="carousel" data-table="projects">

@@ -98,6 +98,7 @@
     <main class="content">
       <div class="top-bar">
       <nav class="top-nav">
+        <a href="#timeline">Timeline</a>
         <a href="#experience">Experience</a>
         <a href="#education">Education</a>
         <a href="#projects">Projects</a>
@@ -113,6 +114,37 @@
       </div>
       </div>
 
+      <section id="timeline" data-table="timeline" data-open>
+        <h2>Timeline</h2>
+        <div class="career">
+          <div class="career-scroll" tabindex="0" aria-label="Timeline of work and education, oldest on the left">
+            <div class="career-canvas">
+              <div class="career-row work-row">
+                <div class="c-item work placeholder" data-start="2020-01" data-end="2023-05" tabindex="0"><span class="c-title">Role coming soon</span><span class="c-org">The OBO Group</span><span class="c-dates">Jan 2020 – May 2023</span></div>
+                <a class="c-item work" data-start="2023-06" data-end="2026-05" href="#sixsense"><span class="c-title">Senior Product Consultant</span><span class="c-org">6sense</span><span class="c-dates">Jun 2023 – May 2026</span></a>
+                <a class="c-item work" data-start="2026-06" data-end="2026-08" href="#rcg-intern"><span class="c-title">Data Science Intern</span><span class="c-org">Royal Caribbean Group</span><span class="c-dates">Jun – Aug 2026</span></a>
+                <a class="c-item work" data-start="2026-08" data-end="present" href="#penn-engineering"><span class="c-title">TA &amp; Academic Coach</span><span class="c-org">Penn Engineering</span><span class="c-dates">Aug 2026 – Present</span></a>
+                <a class="c-item work" data-start="2027-01" data-end="present" href="#current-job"><span class="c-title">Data Scientist</span><span class="c-org">Royal Caribbean Group</span><span class="c-dates">Jan 2027 – Present</span></a>
+              </div>
+              <div class="career-track" aria-hidden="true">
+                <span class="track-label up">Work</span>
+                <span class="track-label down">Education</span>
+              </div>
+              <div class="career-row edu-row">
+                <a class="c-item edu" data-start="2016-08" data-end="2020-05" href="#loyola"><span class="c-title">BBA, Info Systems &amp; Marketing</span><span class="c-org">Loyola University Maryland</span><span class="c-dates">Aug 2016 – May 2020</span></a>
+                <a class="c-item edu" data-start="2025-01" data-end="2026-12" href="#mas-cs"><span class="c-title">MAS, Computer Science</span><span class="c-org">University of Pennsylvania</span><span class="c-dates">Jan 2025 – Dec 2026</span></a>
+                <a class="c-item edu" data-start="2027-01" data-end="2028-12" href="#current-school"><span class="c-title">MSE, Data Science</span><span class="c-org">University of Pennsylvania</span><span class="c-dates">Jan 2027 – Dec 2028</span></a>
+              </div>
+            </div>
+          </div>
+          <div class="career-nav">
+            <button type="button" class="career-step" data-dir="-1" aria-label="Scroll to earlier years">&larr; earlier</button>
+            <span class="career-nav-line" aria-hidden="true"></span>
+            <button type="button" class="career-step" data-dir="1" aria-label="Scroll to later years">later &rarr;</button>
+          </div>
+        </div>
+      </section>
+
       <section id="experience" data-table="experience">
         <h2>Experience</h2>
 
@@ -126,8 +158,9 @@
               <h4>Data Scientist</h4>
               <span class="dates">Jan 2027 – Present</span>
             </div>
+            <p class="edu-status role-status" data-start="2027-01"><span class="status-mark" aria-hidden="true"></span><span class="status-text">Upcoming</span></p>
           </div>
-          <div class="role-entry">
+          <div class="role-entry" id="rcg-intern">
             <div class="job-head">
               <h4>Graduate Data Science Intern</h4>
               <span class="dates">Jun 2026 – Aug 2026</span>
@@ -141,7 +174,7 @@
           </div>
         </article>
 
-        <article class="job">
+        <article class="job" id="penn-engineering">
           <div class="job-head company-head">
             <h3><a class="co-link" href="https://online.engineering.upenn.edu/degrees/get-involved/teaching-assistants/" target="_blank" rel="noopener">Penn Engineering</a></h3>
             <span class="place">Remote</span>
@@ -151,6 +184,7 @@
               <h4>Graduate Teaching Assistant, CIT 5920 (Discrete Mathematics)</h4>
               <span class="dates">Aug 2026 – Present</span>
             </div>
+            <p class="edu-status role-status" data-start="2026-08"><span class="status-mark" aria-hidden="true"></span><span class="status-text">Current</span></p>
             <ul>
               <li>Lead recitations and office hours on proofs, combinatorics, probability, and graph theory for a graduate cohort</li>
               <li>Grade homework and exams with detailed feedback, applying consistent rubrics across the TA team</li>
@@ -161,6 +195,7 @@
               <h4>Graduate Academic Coach, CIT 5910 (Introduction to Software Development)</h4>
               <span class="dates">Aug 2026 – Present</span>
             </div>
+            <p class="edu-status role-status" data-start="2026-08"><span class="status-mark" aria-hidden="true"></span><span class="status-text">Current</span></p>
             <ul>
               <li>Mentor a cohort of 60 students through Penn’s introductory Python and Java course via regular check-ins</li>
               <li>Guide new students through the transition into the MAS-CS program, from study strategies to course planning</li>
@@ -190,8 +225,6 @@
 
       <section id="education" data-table="education">
         <h2>Education</h2>
-        <div class="edu-timeline">
-        <span class="tl-rail" aria-hidden="true"></span>
         <article class="school" id="penn">
           <div class="job-head company-head">
             <h3>University of Pennsylvania</h3>
@@ -200,12 +233,11 @@
           <p class="school-sub">School of Engineering &amp; Applied Science &middot; Philadelphia, PA</p>
 
           <div class="role-entry" id="current-school">
-            <span class="tl-dot in-progress" aria-hidden="true"></span>
             <div class="job-head">
               <h4><a class="co-link" href="https://online.engineering.upenn.edu/degrees/mse-ds/" target="_blank" rel="noopener">Master of Science in Engineering (MSE), Data Science</a></h4>
               <span class="dates">Jan 2027 – Dec 2028</span>
             </div>
-            <p class="edu-status in-progress">In progress</p>
+            <p class="edu-status in-progress"><span class="now-dot" aria-hidden="true"></span>In progress</p>
             <div class="carousel mini">
               <div class="mini-head">
                 <h4 class="side-subheading">Notable Courses</h4>
@@ -236,13 +268,12 @@
             </div>
           </div>
 
-          <div class="role-entry">
-            <span class="tl-dot done" aria-hidden="true"></span>
+          <div class="role-entry" id="mas-cs">
             <div class="job-head">
               <h4><a class="co-link" href="https://online.engineering.upenn.edu/degrees/mas-cs/" target="_blank" rel="noopener">Master of Applied Science (MAS), Computer Science</a></h4>
               <span class="dates">Jan 2025 – Dec 2026</span>
             </div>
-            <p class="edu-status done">Completed</p>
+            <p class="edu-status done"><span class="edu-check" aria-hidden="true"></span>Completed</p>
             <div class="carousel mini">
               <div class="mini-head">
                 <h4 class="side-subheading">Notable Courses</h4>
@@ -277,22 +308,20 @@
           </div>
         </article>
 
-        <article class="school">
+        <article class="school" id="loyola">
           <div class="job-head company-head">
             <h3>Loyola University Maryland</h3>
           </div>
           <p class="school-sub">Sellinger School of Business &middot; Baltimore, MD</p>
 
           <div class="role-entry">
-            <span class="tl-dot done" aria-hidden="true"></span>
             <div class="job-head">
               <h4>Bachelor of Business Administration (BBA), Information Systems and Marketing</h4>
               <span class="dates">Class of 2020</span>
             </div>
-            <p class="edu-status done">Completed</p>
+            <p class="edu-status done"><span class="edu-check" aria-hidden="true"></span>Completed</p>
           </div>
         </article>
-        </div>
       </section>
 
       <section id="projects" class="carousel" data-table="projects">

@@ -9,6 +9,9 @@
   --accent: #b84500;         /* same hue, darkened so small text stays readable on light bg */
   --accent-soft: #ffeadc;
   --success: #1f883d;        /* completed-degree checks */
+  --edu: #3a9d5d;            /* education in the timeline */
+  --edu-text: #1f7a43;
+  --edu-soft: #e1f3e7;
   --radius: 10px;
   --max: 1120px;
   --side: 330px;
@@ -29,6 +32,9 @@
   --accent: #ff7e30;         /* bright orange reads fine on the dark background */
   --accent-soft: #3a2416;
   --success: #2ea043;
+  --edu: #4cbf78;
+  --edu-text: #72d398;
+  --edu-soft: #17301f;
 }
 
 body, .top-bar, .query-bar, .card, .course, .chips li, .links a, .carousel-btn {
@@ -262,8 +268,8 @@ a.now:hover strong { color: var(--accent); text-decoration: underline; text-unde
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.5rem 1.3rem;
-  font-size: 0.92rem;
+  gap: 0.5rem 1.05rem;
+  font-size: 0.88rem;
 }
 
 /* Live SQL query that reflects which sections are open */
@@ -539,50 +545,131 @@ img.cover { display: block; object-fit: cover; background: none; }
   .skill-row { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 
-/* Education timeline: a rail down the left with one dot per degree */
-.edu-timeline { position: relative; padding-left: 1.9rem; }
-.tl-rail {
-  position: absolute;
-  left: 6px;
-  width: 2px;
-  top: 0;
-  height: 0;            /* sized by timeline.js to run from the first dot to the last */
-  background: var(--border);
-}
-#education .role-entry { position: relative; }
-.tl-dot {
-  position: absolute;
-  left: calc(-1.9rem + 0px);
-  top: 0.3rem;
-  width: 14px;
-  height: 14px;
-  box-sizing: border-box;
-  border-radius: 50%;
-  z-index: 1;
-}
-.tl-dot.done {
-  background-color: var(--success);
-  /* white check mark */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-}
-.tl-dot.in-progress {
-  background: var(--bg);
-  border: 2px solid var(--accent-bright);
-}
-.tl-dot.in-progress::after {
-  content: "";
-  position: absolute;
-  inset: 2px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-  animation: pulse 2s ease-out infinite;
-}
+/* Degree status under each program: green check when completed, pulsing dot when in progress */
 .content p.edu-status {
-  margin: 0.1rem 0 0;
+  display: flex; align-items: center; gap: 0.35rem;
+  margin: 0.15rem 0 0;
   font-family: var(--font);
   font-size: 0.72rem;
   font-weight: 500;
   color: var(--muted);
 }
 .content p.edu-status.in-progress { color: var(--accent); }
-@media (prefers-reduced-motion: reduce) { .tl-dot.in-progress::after { animation: none; } }
+.edu-status .now-dot { width: 7px; height: 7px; margin: 0 2px; }
+/* Experience: "Current" (pulsing orange dot) or "Upcoming" (orange ring), set by timeline.js from the start date */
+.content p.role-status { color: var(--accent); }
+.role-status .status-mark { width: 7px; height: 7px; margin: 0 2px; border-radius: 50%; box-sizing: border-box; flex-shrink: 0; }
+.role-status.is-current .status-mark { background: var(--accent-bright); animation: pulse 2s ease-out infinite; }
+.role-status.is-upcoming .status-mark { border: 1.5px solid var(--accent-bright); }
+@media (prefers-reduced-motion: reduce) { .role-status .status-mark { animation: none; } }
+.edu-check {
+  width: 13px; height: 13px; flex-shrink: 0; border-radius: 50%;
+  background-color: var(--success);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* Career timeline: a horizontal spine, work above and education below, oldest on the left */
+.career-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  border-radius: 8px;
+}
+.career-scroll:focus-visible { outline: 2px solid var(--accent-bright); outline-offset: 2px; }
+.career-canvas { position: relative; padding: 0.25rem 0; }        /* width set by timeline.js */
+.career-row { position: relative; height: 5rem; }   /* grown by timeline.js to fit the tallest card */
+.career-track { position: relative; height: 100px; display: flex; flex-direction: column; justify-content: space-between; }
+
+.c-item {
+  position: absolute;
+  width: 146px;
+  display: flex; flex-direction: column; gap: 0.1rem;
+  padding: 0.15rem 0 0.15rem 0.6rem;
+  box-sizing: border-box;
+  border-left: 2px solid color-mix(in srgb, var(--accent-bright) 55%, transparent);
+  transition: border-color 0.15s;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
+}
+.work-row .c-item { bottom: 0; padding-bottom: 0.5rem; }
+.edu-row .c-item { border-left-color: color-mix(in srgb, var(--edu) 55%, transparent); }
+.c-item.hl, .c-item:hover, .c-item:focus-visible { border-left-color: var(--accent-bright); }
+.edu-row .c-item.hl, .edu-row .c-item:hover, .edu-row .c-item:focus-visible { border-left-color: var(--edu); }
+.edu-row .c-item { top: 0; padding-top: 0.5rem; }
+.c-item:hover, .c-item:focus-visible { text-decoration: none; outline: none; }
+.c-title { font-size: 0.78rem; font-weight: 700; line-height: 1.3; }
+.c-org { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
+.c-dates { font-size: 0.68rem; color: var(--muted); }
+.c-item:hover .c-title, .c-item:focus-visible .c-title, .c-item.hl .c-title { color: var(--accent); }
+.edu-row .c-item:hover .c-title, .edu-row .c-item:focus-visible .c-title, .edu-row .c-item.hl .c-title { color: var(--edu-text); }
+.c-item.placeholder .c-title { font-style: italic; color: var(--muted); font-weight: 500; }
+.c-item.upcoming .c-dates { color: var(--accent); }
+
+/* spine, stems, dots and duration bars (drawn by timeline.js) */
+.c-spine { position: absolute; left: 0; right: 0; top: 50px; height: 1px; background: var(--border); }
+/* the stem runs from the dot up (or down) into the card's left edge */
+.c-stem { position: absolute; width: 2px; background: color-mix(in srgb, var(--accent-bright) 55%, transparent); transition: background 0.15s; }
+.c-stem.edu { background: color-mix(in srgb, var(--edu) 55%, transparent); }
+.c-stem.edu.hl { background: var(--edu); }
+.c-stem.hl { background: var(--accent-bright); }
+.c-tick { position: absolute; top: 46px; height: 9px; width: 1px; background: var(--muted); opacity: 0.6; }
+.c-year { position: absolute; top: 1px; padding-left: 4px; font-size: 0.62rem; color: var(--muted); line-height: 1; pointer-events: none; }
+/* duration blocks: work above the spine, education below */
+.c-span {
+  position: absolute; height: 14px; box-sizing: border-box;
+  border-radius: 3px;
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent-bright) 45%, transparent);
+  transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.c-span.edu { background: var(--edu-soft); border-color: color-mix(in srgb, var(--edu) 55%, transparent); }
+.c-span.open { -webkit-mask-image: linear-gradient(to right, #000 65%, transparent); mask-image: linear-gradient(to right, #000 65%, transparent); }
+.c-span.future {
+  border-style: dashed;
+  background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--accent-bright) 22%, transparent) 0 3px, transparent 3px 7px);
+}
+.c-span.edu.future { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--edu) 25%, transparent) 0 3px, transparent 3px 7px); }
+.c-span.edu.hl { border-color: var(--edu); box-shadow: 0 0 0 1px var(--edu); }
+.c-span { cursor: pointer; }
+.c-span.hl { border-color: var(--accent-bright); box-shadow: 0 0 0 1px var(--accent-bright); }
+.c-dot {
+  position: absolute; top: 44px; width: 13px; height: 13px; margin-left: -6px;
+  box-sizing: border-box; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent-bright);
+  z-index: 2; transition: transform 0.15s;
+}
+.c-dot.edu { border-color: var(--edu); }
+.c-dot.done { border: none; background-color: var(--success);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 7.2l2.3 2.3 4.7-4.9' fill='none' stroke='white' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
+.c-dot.work-done { background-color: var(--accent-bright); }
+.c-dot.current { background: var(--accent-bright); animation: pulse 2s ease-out infinite; }
+.c-dot.upcoming { border-color: color-mix(in srgb, var(--accent-bright) 55%, transparent); }
+.c-dot.edu.upcoming { border-color: color-mix(in srgb, var(--edu) 55%, transparent); }
+.c-dot.placeholder { border-color: var(--muted); }
+.c-dot.hl { transform: scale(1.3); }
+.c-today { position: absolute; top: 12px; height: 78px; width: 2px; margin-left: -1px; background: var(--accent-bright); border-radius: 2px; z-index: 1; }
+.c-today::after { content: "today"; position: absolute; left: 5px; bottom: -4px; font-size: 0.6rem; font-weight: 700; color: var(--accent); }
+
+.track-label {
+  position: relative; z-index: 3;
+  display: block; width: max-content;
+  font-size: 0.66rem; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.06em;
+  line-height: 1;
+  background: var(--bg); padding: 0 0.4rem 0 0;
+}
+/* earlier / later controls under the timeline */
+.career-nav { display: flex; align-items: center; gap: 0.6rem; margin-top: 0.5rem; }
+.career-nav-line { flex: 1; height: 1px; background: var(--border); }
+.career-step {
+  font: inherit; font-size: 0.74rem; font-weight: 700; color: var(--text);
+  background: none; border: none; padding: 0.15rem 0; cursor: pointer;
+  transition: color 0.15s, opacity 0.15s;
+}
+.career-step:hover:not(:disabled) { color: var(--accent); }
+.career-step:disabled { opacity: 0.35; cursor: default; }
+@media (prefers-reduced-motion: reduce) { .c-dot.current { animation: none; } }
+
+/* With seven nav links, drop the toggle's text label on mid-size screens so it stays on one line */
+@media (max-width: 1240px) { .theme-toggle .label { display: none; } }
+@media (min-width: 861px) and (max-width: 1100px) { .top-nav { gap: 0.5rem 0.8rem; font-size: 0.8rem; } }
